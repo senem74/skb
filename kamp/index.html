@@ -61,6 +61,21 @@
   .feat li:before{content:""; position:absolute; left:0; top:10px; width:9px; height:9px; border-radius:50%; background:var(--accent)}
   .feat strong{color:var(--ink); font-weight:600}
   .toolnote{margin:0; padding-top:16px; border-top:1px solid var(--line); font-size:15px; color:var(--accent); font-weight:600}
+  .tool h4{font-family:Georgia,serif; font-size:19px; font-weight:600; margin:24px 0 8px}
+  .toolsub{font-size:16px; color:var(--ink-soft); margin:0 0 16px; line-height:1.6}
+  .toolsub strong{color:var(--ink)}
+  .disclaimer{margin:14px 0 0; font-size:13.5px; color:var(--ink-soft); line-height:1.5}
+  .gains{counter-reset:g; list-style:none; margin:0 0 34px; padding:0}
+  .gains li{position:relative; padding:0 0 20px 52px; font-size:16.5px; color:var(--ink-soft); line-height:1.6}
+  .gains li:before{counter-increment:g; content:counter(g); position:absolute; left:0; top:-2px;
+    width:34px; height:34px; border-radius:50%; background:var(--accent-soft); color:var(--accent);
+    border:1px solid var(--accent); font-size:15px; font-weight:700;
+    display:flex; align-items:center; justify-content:center; font-family:ui-sans-serif,sans-serif}
+  .gains strong{display:block; color:var(--ink); font-size:17.5px; font-weight:600; margin-bottom:3px}
+  .honest{background:var(--card); border:1px solid var(--line); border-left:3px solid var(--ink); border-radius:0 10px 10px 0; padding:26px 30px}
+  .honest h3{font-size:20px; margin-bottom:10px}
+  .honest p{font-size:16px; color:var(--ink-soft); margin:0 0 12px}
+  .honest p:last-child{margin:0}
   .card{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:24px}
   .card h3{font-size:19px; margin-bottom:8px}
   .card p{font-size:15.5px; color:var(--ink-soft); margin:0}
@@ -141,8 +156,8 @@
       <li>Her grupta 15 kişi</li>
     </ul>
     <div class="cta-row">
-      <a class="btn" href="#fiyat">Kontenjan ve ücret</a>
-      <a class="btn ghost" href="#program">Günlük programı gör</a>
+      <a class="btn" href="#kazanim">Çocuğum ne kazanacak?</a>
+      <a class="btn ghost" href="#fiyat">Kontenjan ve ücret</a>
     </div>
     <p class="note">Kayıt öncesi öğrencinizle 10 dakika tanışıyorum. İsteksiz bir öğrenciyi kampa almıyorum.</p>
   </div>
@@ -191,7 +206,7 @@
         <tr><td>2</td><td>Giriş denemesi ve ham analizi</td></tr>
         <tr><td>3</td><td>Hata türlerini tanıma: bilgi, dikkat, zaman</td></tr>
         <tr><td>4</td><td>Hata ve Net Defteri'ni kurma, ilk dolu gün</td></tr>
-        <tr><td>5</td><td>Odak: dikkat süresini ölçme ve uzatma</td></tr>
+        <tr><td>5</td><td>Odak ölçümü: gerçek dikkat süresini bulma ve uzatma</td></tr>
         <tr><td>6</td><td>Çalışma düzeni: gün planı ve mola ritmi</td></tr>
         <tr><td>7</td><td>Tekrar sistemi: unutma eğrisi ve aralıklı tekrar</td></tr>
         <tr><td>8</td><td>Soru çözme disiplini: süre tutma, boş bırakma kararı</td></tr>
@@ -224,14 +239,61 @@
 
     <div class="tool">
       <h3>Odak Laboratuvarı</h3>
-      <p class="toollede">Dikkat, çalışılan saatten daha belirleyici. Dört saat masada oturup iki saat dalan öğrenci, aslında iki saat çalışmıştır — ve bunu kendisi de bilmez.</p>
+      <p class="toollede">Dikkat, masada geçen saatten daha belirleyici. Dört saat oturup iki saat dalan öğrenci aslında iki saat çalışmıştır — ve bunu kendisi de bilmez. Odak Laboratuvarı bunu tahmin etmiyor, <em>ölçüyor</em>.</p>
+
+      <h4>Önce ölçüyoruz: beş test, 20–25 dakika</h4>
+      <p class="toolsub">Beş test birlikte dikkatin dört bileşenini ayrı ayrı ölçer. Sonuç, her bileşen için Güçlü / Ortalama / Desteklenmeli olarak çıkar.</p>
+      <div class="tablewrap" style="margin-bottom:22px">
+        <table>
+          <tr><th>Test</th><th>Ne ölçüyor</th><th>Süre</th></tr>
+          <tr><td>Renk–Kelime Çatışması</td><td>Seçici dikkat, dikkat dağıtıcıyı bastırma</td><td>4 dk</td></tr>
+          <tr><td>Hedef Avı</td><td>Tarama hızı ve doğruluk</td><td>2 dk</td></tr>
+          <tr><td>Sessiz Nöbetçi</td><td>Dikkati uzun süre sürdürebilme</td><td>6 dk</td></tr>
+          <tr><td>Dur–Geç</td><td>Dürtü kontrolü — acele cevaplama eğilimi</td><td>2 dk</td></tr>
+          <tr><td>Hafıza Merdiveni</td><td>Çalışma belleği</td><td>5 dk</td></tr>
+        </table>
+      </div>
+
+      <h4>Sonuç: çocuğunuzun gerçek odak süresi</h4>
+      <p class="toolsub">Testlerin en değerli çıktısı tek bir sayı: öğrencinin kesintisiz çalışabildiği <strong>gerçek</strong> dakika. Çalışma programı bu sayıya göre kuruluyor — "iki saat otur" demek yerine, dikkatinin gerçekten yettiği blok uzunluğunda çalışıyor ve blok uzadıkça süre artıyor. Çoğu öğrencinin tahminiyle gerçeği arasındaki fark, kampın en çok konuşulan anı oluyor.</p>
+      <p class="toolsub">Testler ayrıca öğrencinin profilini çıkarıyor: aceleci mi temkinli mi, hatası dikkatsizlikten mi dürtüsellikten mi, bilgiyi tutuyor ama işlemekte mi zorlanıyor. Bu, hata defterindeki verinin yanına konunca çocuğun neden net kaybettiği tam olarak görülüyor.</p>
+
+      <h4>Sonra geliştiriyoruz: sekiz alıştırma</h4>
       <ul class="feat">
-        <li><strong>Dikkat süresi ölçülür.</strong> Öğrenci kesintisiz ne kadar odaklanabildiğini görür; tahmini ile gerçeği arasındaki fark çoğu zaman şaşırtıcıdır.</li>
-        <li><strong>Günlük kısa seanslar.</strong> Telefondan açılan bir link; her gün uygulanan kısa odak çalışmaları.</li>
-        <li><strong>İlerleme takip edilir.</strong> Süre günden güne kaydedilir, akşam oturumunda birlikte değerlendirilir.</li>
-        <li><strong>Mola ritmi kurulur.</strong> Ne zaman ara verileceği hisse değil, ölçüme göre belirlenir.</li>
+        <li><strong>Nefes Çapası.</strong> Dikkatin dağıldığını fark etme — her oturumun başlangıcı.</li>
+        <li><strong>Odak Sprinti.</strong> Kesintisiz çalışma sayacı; süre öğrencinin kendi ölçümünden geliyor, her tamamlanan blokta uzuyor.</li>
+        <li><strong>Dikkat Avcısı Günlüğü.</strong> Öğrenci çalışırken açık tutuyor; dikkati her dağıldığında sebebine basıyor — telefon, ses, açlık, sıkılma. Sonunda dağıtıcılar grafikle çıkıyor ve önlem önerileri veriliyor.</li>
+        <li><strong>Dur–Düşün–Yap.</strong> Gerçek sınav sorularıyla acele cevaplama alışkanlığını kırma pratiği.</li>
+        <li><strong>Kural Değiştir, Simon Der Ama Ters, Kim Kayboldu, Hareket Molası.</strong> Zihinsel esneklik, dürtü kontrolü, görsel bellek ve çalışmaya ısınma.</li>
       </ul>
-      <p class="toolnote">Kampta: beşinci gün tanıtılır, kampın sonuna kadar her gün kullanılır. Erişim ücrete dahildir.</p>
+      <p class="toolsub">Alıştırmalar haftada en az üç kez, 5–10 dakika yapıldığında 4–6 haftada fark veriyor. Kamp bu alışkanlığı 12 günde kuruyor, ikinci dönemde öğrenci kendi başına sürdürüyor.</p>
+
+      <p class="toolnote">Kampta: ölçüm ilk günlerde yapılır, sonuç çalışma programına girer, alıştırmalar kampın sonuna kadar her gün uygulanır. Kurulum ya da üyelik yok — telefondan veya bilgisayardan açılan bir link. Erişim ücrete dahildir.</p>
+      <p class="disclaimer">Testler koçluk amaçlıdır ve yol gösterici bir ölçümdür; tıbbi tanı veya klinik değerlendirme değildir. En anlamlı karşılaştırma öğrencinin kendi önceki sonucudur.</p>
+    </div>
+  </div>
+</section>
+
+<section id="kazanim">
+  <div class="wrap">
+    <p class="eyebrow">Kamp bitince</p>
+    <h2>Çocuğunuz 12 günün sonunda ne kazanmış olacak?</h2>
+    <p class="sub">Somut konuşalım. Kampın vaadi "motivasyon" ya da "disiplin" gibi ölçülemeyen şeyler değil.</p>
+
+    <ol class="gains">
+      <li><strong>Kendi gerçek odak süresini bilecek.</strong> Tahmin değil, ölçülmüş bir sayı. Ve çalışma programı artık o sayıya göre kurulacak; masada boşa geçen saatler bitecek.</li>
+      <li><strong>Hatasının sebebini ayırt edebilecek.</strong> "Yapamadım" demeyi bırakıp "bu soruyu biliyordum, acele ettim" diyebilen öğrenci, aynı hatayı tekrarlamayı bırakır. Kampın en kalıcı kazanımı bu.</li>
+      <li><strong>Doldurulmuş bir hata defteri.</strong> 12 günlük gerçek veri: hangi konuda kaç hata, hangi sebeple. İkinci dönemin tekrar programı bu defterden çıkacak.</li>
+      <li><strong>Kurulu bir günlük düzen.</strong> Kaçta başlanır, blok ne kadar sürer, mola ne zaman verilir, gün nasıl kapatılır. 12 gün, bir alışkanlığın oturması için yeterli süre.</li>
+      <li><strong>İki deneme ve aradaki farkın analizi.</strong> Netin kendisi değil, hata deseninin nasıl değiştiği — ve bunun yazılı yorumu.</li>
+      <li><strong>Şubat–Haziran yol haritası.</strong> İkinci dönemin haftalık iskeleti, kaç deneme çözüleceği, hangi konuların tekrara gireceği. Kampın son günü öğrenciyle birlikte kuruluyor.</li>
+      <li><strong>Kullanmaya devam edeceği iki araç.</strong> Hata ve Net Defteri ile Odak Laboratuvarı kamp bitince kaybolmuyor.</li>
+    </ol>
+
+    <div class="honest">
+      <h3>Bir de kazandırmayacakları</h3>
+      <p>Dürüst olmak satmaktan önemli, o yüzden açık yazıyorum: bu kamp 12 günde konu bitirmez, eksik kapatmaz ve netleri sıçratmaz. Net, biriken çalışmayla aylar içinde artar. Kampın yaptığı, o aylarca sürecek çalışmanın <em>doğru</em> çalışma olmasını sağlamak.</p>
+      <p>İsteksiz bir öğrenciyi de istekli hâle getirmez. Bu yüzden kayıttan önce öğrencinizle konuşuyorum ve uygun görmezsem kaydı almıyorum.</p>
     </div>
   </div>
 </section>
