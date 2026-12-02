@@ -76,6 +76,18 @@
   .honest h3{font-size:20px; margin-bottom:10px}
   .honest p{font-size:16px; color:var(--ink-soft); margin:0 0 12px}
   .honest p:last-child{margin:0}
+  .bf{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:28px 30px}
+  .bf label{display:block; font-size:15px; font-weight:600; margin-bottom:16px}
+  .bf input,.bf select,.bf textarea{
+    display:block; width:100%; margin-top:7px; padding:12px 14px;
+    font:400 16px/1.4 inherit; color:var(--ink); background:var(--paper);
+    border:1px solid var(--line); border-radius:7px}
+  .bf textarea{resize:vertical}
+  .bf input:focus,.bf select:focus,.bf textarea:focus{outline:2px solid var(--accent); outline-offset:1px}
+  .bf .row{display:grid; gap:0 18px; grid-template-columns:1fr 1fr}
+  .bf button{width:100%; margin-top:6px; cursor:pointer; font-family:inherit}
+  .formnote{font-size:14px; color:var(--ink-soft); margin:14px 0 0; text-align:center}
+  @media(max-width:560px){ .bf .row{grid-template-columns:1fr} .bf{padding:22px 20px} }
   .card{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:24px}
   .card h3{font-size:19px; margin-bottom:8px}
   .card p{font-size:15.5px; color:var(--ink-soft); margin:0}
@@ -157,7 +169,7 @@
     </ul>
     <div class="cta-row">
       <a class="btn" href="#kazanim">Çocuğum ne kazanacak?</a>
-      <a class="btn ghost" href="#fiyat">Kontenjan ve ücret</a>
+      <a class="btn ghost" href="#basvuru">Başvuru formu</a>
     </div>
     <p class="note">Kayıt öncesi öğrencinizle 10 dakika tanışıyorum. İsteksiz bir öğrenciyi kampa almıyorum.</p>
   </div>
@@ -316,7 +328,7 @@
           <li>Hata ve Net Defteri + Odak Laboratuvarı</li>
           <li>Kamp sonunda yazılı veli raporu</li>
         </ul>
-        <a class="btn" href="#kayit">LGS grubuna kayıt</a>
+        <a class="btn" href="#basvuru">LGS grubuna başvur</a>
       </div>
       <div class="price">
         <div class="grp">YKS Grubu · 11 ve 12. sınıf</div>
@@ -330,7 +342,7 @@
           <li>Hata ve Net Defteri + Odak Laboratuvarı</li>
           <li>Kamp sonunda yazılı veli raporu</li>
         </ul>
-        <a class="btn" href="#kayit">YKS grubuna kayıt</a>
+        <a class="btn" href="#basvuru">YKS grubuna başvur</a>
       </div>
     </div>
     <p class="note">İki çocuk için %15 indirim. Kamp başlamadan önce iptalde ücretin %90'ı iade edilir.</p>
@@ -383,6 +395,37 @@
   </div>
 </section>
 
+<section id="basvuru">
+  <div class="wrap">
+    <p class="eyebrow">Başvuru</p>
+    <h2>Yerinizi ayırtın</h2>
+    <p class="sub">Formu doldurun, WhatsApp'tan size dönüş yapayım. Ödeme bu aşamada yok — önce öğrencinizle 10 dakika tanışıyoruz.</p>
+
+    <form id="bf" class="bf" onsubmit="return gonder(event)">
+      <label>Öğrencinin adı soyadı <input name="ogrenci" required placeholder="Örn. Ayşe Yılmaz"></label>
+      <div class="row">
+        <label>Sınıfı
+          <select name="sinif" required>
+            <option value="">Seçiniz</option>
+            <option>7. sınıf</option><option>8. sınıf</option>
+            <option>11. sınıf</option><option>12. sınıf</option>
+          </select>
+        </label>
+        <label>Veli adı <input name="veli" required placeholder="Adınız"></label>
+      </div>
+      <div class="row">
+        <label>Telefon <input name="tel" required placeholder="05xx xxx xx xx" inputmode="tel"></label>
+        <label>Görüşme için uygun saatler <input name="saat" placeholder="Örn. hafta içi 18.00 sonrası"></label>
+      </div>
+      <label>Şu an aldığı başka destek var mı? <input name="destek" placeholder="Dershane, özel ders, yok..."></label>
+      <label>Son denemesinin neti <input name="net" placeholder="Biliyorsanız yazın, bilmiyorsanız boş bırakın"></label>
+      <label>Kamptan en büyük beklentiniz ne? <textarea name="beklenti" rows="3" placeholder="Tek cümle yeter"></textarea></label>
+      <button class="btn" type="submit">WhatsApp'tan gönder</button>
+      <p class="formnote">Butona bastığınızda WhatsApp açılır ve yazdıklarınız hazır mesaj olarak gelir; göndermeden önce kontrol edebilirsiniz.</p>
+    </form>
+  </div>
+</section>
+
 <section class="final" id="kayit">
   <div class="wrap">
     <h2>Kontenjan dolmadan yerinizi ayırtın</h2>
@@ -404,5 +447,28 @@
   </div>
 </footer>
 
+<script>
+function gonder(e){
+  e.preventDefault();
+  var f = document.getElementById('bf');
+  function v(n){ return (f.elements[n].value || '').trim(); }
+  var s = v('sinif');
+  var grup = (s === '7. sınıf' || s === '8. sınıf') ? 'LGS' : 'YKS';
+  var satir = [
+    'Yarıyıl Koçluk Kampı başvurusu',
+    '',
+    'Öğrenci: ' + v('ogrenci'),
+    'Sınıf: ' + s + ' (' + grup + ' grubu)',
+    'Veli: ' + v('veli'),
+    'Telefon: ' + v('tel')
+  ];
+  if (v('saat')) satir.push('Uygun saatler: ' + v('saat'));
+  if (v('destek')) satir.push('Aldığı destek: ' + v('destek'));
+  if (v('net')) satir.push('Son deneme neti: ' + v('net'));
+  if (v('beklenti')) satir.push('Beklentim: ' + v('beklenti'));
+  window.open('https://wa.me/905307891070?text=' + encodeURIComponent(satir.join('\n')), '_blank');
+  return false;
+}
+</script>
 </body>
 </html>
