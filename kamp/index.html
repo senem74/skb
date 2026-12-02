@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Öğrenmeyi Öğreten Koçluk Kampı — SKB Akademi</title>
+<meta name="description" content="25 Ocak – 5 Şubat 2027 yarıyıl tatilinde 12 günlük online koçluk kampı. LGS grubu 7 ve 8. sınıf, YKS grubu 11 ve 12. sınıf.">
+<style>
+  :root{
+    --ink:#1b2430; --ink-soft:#4a5568; --line:#e2ded6;
+    --paper:#faf8f4; --card:#ffffff;
+    --accent:#b5502d; --accent-soft:#fdf1ec;
+    --gold:#9a7b2f;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font:400 17px/1.65 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif; font-weight:600; letter-spacing:-.01em; line-height:1.2; margin:0}
+  p{margin:0 0 1em}
+  a{color:inherit}
+  .wrap{max-width:860px; margin:0 auto; padding:0 24px}
+  .eyebrow{font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:600; margin:0 0 18px}
+
+  /* hero */
+  header{background:var(--card); border-bottom:1px solid var(--line); padding:64px 0 56px}
+  header h1{font-size:clamp(32px,5.2vw,50px)}
+  .lede{font-size:clamp(18px,2.4vw,21px); color:var(--ink-soft); margin:22px 0 0; max-width:620px}
+  .facts{display:flex; flex-wrap:wrap; gap:10px; margin:30px 0 0; padding:0; list-style:none}
+  .facts li{font-size:14px; border:1px solid var(--line); border-radius:999px; padding:7px 15px; background:var(--paper)}
+  .cta-row{display:flex; flex-wrap:wrap; gap:12px; margin-top:34px}
+  .btn{
+    display:inline-block; text-decoration:none; font-size:16px; font-weight:600;
+    padding:15px 28px; border-radius:8px; background:var(--accent); color:#fff;
+    border:1px solid var(--accent); transition:opacity .15s;
+  }
+  .btn:hover{opacity:.9}
+  .btn.ghost{background:transparent; color:var(--accent)}
+  .note{font-size:14px; color:var(--ink-soft); margin-top:16px}
+
+  section{padding:58px 0; border-bottom:1px solid var(--line)}
+  section h2{font-size:clamp(25px,3.4vw,33px); margin-bottom:8px}
+  .sub{color:var(--ink-soft); margin:0 0 30px}
+
+  .pull{
+    border-left:3px solid var(--accent); background:var(--accent-soft);
+    padding:22px 26px; border-radius:0 8px 8px 0; margin:0 0 8px;
+    font-size:19px; font-family:Georgia,serif;
+  }
+
+  .grid{display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:24px}
+  .card h3{font-size:19px; margin-bottom:8px}
+  .card p{font-size:15.5px; color:var(--ink-soft); margin:0}
+
+  .flow{list-style:none; margin:0; padding:0}
+  .flow li{display:flex; gap:18px; padding:16px 0; border-bottom:1px solid var(--line)}
+  .flow li:last-child{border-bottom:0}
+  .flow .t{flex:0 0 112px; font-size:14px; font-weight:600; color:var(--accent)}
+  .flow .d{font-size:16px}
+  .flow .d span{display:block; color:var(--ink-soft); font-size:15px; margin-top:3px}
+
+  table{width:100%; border-collapse:collapse; font-size:15.5px; background:var(--card)}
+  th,td{text-align:left; padding:13px 14px; border-bottom:1px solid var(--line)}
+  th{font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-soft); font-weight:600}
+  td:first-child{font-weight:600; white-space:nowrap}
+  .tablewrap{border:1px solid var(--line); border-radius:10px; overflow:hidden}
+
+  .prices{display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .price{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:28px; display:flex; flex-direction:column}
+  .price .grp{font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); font-weight:600}
+  .price .amt{font-family:Georgia,serif; font-size:38px; margin:12px 0 2px}
+  .price .was{font-size:14px; color:var(--ink-soft); margin:0 0 18px}
+  .price ul{margin:0 0 24px; padding-left:20px; font-size:15.5px; color:var(--ink-soft)}
+  .price ul li{margin-bottom:7px}
+  .price .btn{text-align:center; margin-top:auto}
+
+  .rules{counter-reset:r; list-style:none; margin:0; padding:0}
+  .rules li{position:relative; padding:0 0 18px 42px; font-size:16px}
+  .rules li:before{
+    counter-increment:r; content:counter(r);
+    position:absolute; left:0; top:0; width:27px; height:27px; border-radius:50%;
+    background:var(--ink); color:#fff; font-size:14px; font-weight:600;
+    display:flex; align-items:center; justify-content:center; font-family:ui-sans-serif,sans-serif;
+  }
+  .rules strong{display:block}
+
+  details{border-bottom:1px solid var(--line); padding:17px 0}
+  details summary{cursor:pointer; font-weight:600; font-size:16.5px; list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary:before{content:"+ "; color:var(--accent); font-weight:700}
+  details[open] summary:before{content:"– "}
+  details p{margin:12px 0 0; color:var(--ink-soft); font-size:16px}
+
+  .brand{display:flex; align-items:center; gap:14px; margin:0 0 26px}
+  .brand img{width:66px; height:66px; object-fit:contain; display:block}
+  .brand span{font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:600; line-height:1.4}
+  .me{display:flex; gap:30px; flex-wrap:wrap; align-items:flex-start}
+  .me .body{flex:1 1 320px}
+  .me .shot{flex:0 0 190px; width:190px; height:190px; border-radius:50%; object-fit:cover; border:3px solid var(--gold)}
+  .footlogo{width:72px; height:72px; object-fit:contain; display:block; margin:0 auto 14px}
+  .me ul{margin:0; padding-left:20px; color:var(--ink-soft); font-size:15.5px}
+
+  .final{background:var(--ink); color:#fff; text-align:center; padding:66px 0; border:0}
+  .final h2{color:#fff}
+  .final p{color:#cdd3dc; max-width:520px; margin:14px auto 30px}
+  .final .btn{background:#fff; color:var(--ink); border-color:#fff}
+  .final .btn.ghost{background:transparent; color:#fff; border-color:#66707d}
+  .final .cta-row{justify-content:center}
+
+  footer{padding:34px 0; font-size:14px; color:var(--ink-soft); text-align:center}
+  @media(max-width:560px){
+    .flow li{flex-direction:column; gap:4px}
+    .flow .t{flex:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand"><img src="logo.png" alt="SKB Akademi logosu"><span>SKB Akademi<br>Yarıyıl Tatili Kampı</span></div>
+    <h1>Öğrenmeyi Öğreten Koçluk Kampı</h1>
+    <p class="lede">12 günde yeni konu bitirmiyoruz. Çocuğunuzun <em>nasıl</em> çalışacağını kuruyoruz — ve ikinci döneme oturmuş bir düzenle giriyor.</p>
+    <ul class="facts">
+      <li>25 Ocak – 5 Şubat 2027</li>
+      <li>12 gün · tamamen online</li>
+      <li>LGS 7-8 · YKS 11-12</li>
+      <li>Her grupta 15 kişi</li>
+    </ul>
+    <div class="cta-row">
+      <a class="btn" href="#fiyat">Kontenjan ve ücret</a>
+      <a class="btn ghost" href="#program">Günlük programı gör</a>
+    </div>
+    <p class="note">Kayıt öncesi öğrencinizle 10 dakika tanışıyorum. İsteksiz bir öğrenciyi kampa almıyorum.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Tanıdık geliyorsa</p>
+    <h2>“Odasına giriyor, saatlerce çıkmıyor, netleri yerinde sayıyor.”</h2>
+    <p class="sub">31 yıl öğretmenlik ve 10 yıl öğrenci koçluğunda velilerden en çok duyduğum cümle bu.</p>
+    <p class="pull">Çocuğunuz çalışmıyor değil. Çalıştığını sanıyor. Aradaki farkı kapatan şey daha çok saat değil, hatasını tanıyan bir sistem.</p>
+    <p class="note">Yarıyıl tatili bunun için 12 gün veriyor. Ne “tamamen dinlensin” ne “sabahtan akşama çalışsın” — üçüncü yol var.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Kamp ne değil</p>
+    <h2>Bu bir kurs değil</h2>
+    <p class="sub">Konu anlatımı, soru çözümü ve branş dersi yok. Ders, okulun ve öğretmenlerin işi.</p>
+    <div class="grid">
+      <div class="card"><h3>Program kuruyoruz</h3><p>Her öğrencinin seviyesine göre günlük çalışma planı — kendi hedefiyle, kendi eksikleriyle.</p></div>
+      <div class="card"><h3>Her günü kapatıyor</h3><p>Sabah planı kuruyoruz, akşam ne yaptığını birlikte gözden geçiriyoruz. Hiçbir gün yarım kalmıyor.</p></div>
+      <div class="card"><h3>Hatasını tanıyor</h3><p>Yanlışın sebebini ayırt etmeyi öğreniyor: bilgi eksiği mi, dikkat mi, zaman yönetimi mi.</p></div>
+      <div class="card"><h3>Dikkatini ölçüyor</h3><p>Odak süresini ölçüp uzatmayı, molayı doğru kullanmayı, işe başlama eşiğini aşmayı çalışıyor.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="program">
+  <div class="wrap">
+    <p class="eyebrow">Günlük akış</p>
+    <h2>Günde iki canlı oturum</h2>
+    <p class="sub">Arada öğrenci kendi programını uygular. Toplam süre değil, süreklilik değiştiriyor.</p>
+    <ul class="flow">
+      <li><div class="t">Sabah · 30 dk</div><div class="d">Günün kurulumu<span>Hedef, program okuma, dünden kapanmayan iş.</span></div></li>
+      <li><div class="t">Gün içi</div><div class="d">Öğrenci çalışır<span>Hata ve Net Defteri'ne işler, odak seanslarını uygular.</span></div></li>
+      <li><div class="t">Akşam · 30 dk</div><div class="d">Günü kapatma<span>Ne yaptı, nerede tıkandı, yarın ne olacak. Defteri birlikte gözden geçiriyoruz.</span></div></li>
+    </ul>
+
+    <h3 style="margin:38px 0 14px">12 günün teması</h3>
+    <div class="tablewrap">
+      <table>
+        <tr><th>Gün</th><th>Ne çalışıyoruz</th></tr>
+        <tr><td>1</td><td>Tanışma, karne okuma, kampın kuralları, hedef belirleme</td></tr>
+        <tr><td>2</td><td>Giriş denemesi ve ham analizi</td></tr>
+        <tr><td>3</td><td>Hata türlerini tanıma: bilgi, dikkat, zaman</td></tr>
+        <tr><td>4</td><td>Hata ve Net Defteri'ni kurma, ilk dolu gün</td></tr>
+        <tr><td>5</td><td>Odak: dikkat süresini ölçme ve uzatma</td></tr>
+        <tr><td>6</td><td>Çalışma düzeni: gün planı ve mola ritmi</td></tr>
+        <tr><td>7</td><td>Tekrar sistemi: unutma eğrisi ve aralıklı tekrar</td></tr>
+        <tr><td>8</td><td>Soru çözme disiplini: süre tutma, boş bırakma kararı</td></tr>
+        <tr><td>9</td><td>Motivasyon ve erteleme: işe başlama eşiği</td></tr>
+        <tr><td>10</td><td>Çıkış denemesi ve karşılaştırmalı analiz</td></tr>
+        <tr><td>11</td><td>İkinci dönem programını öğrenciyle birlikte kurma</td></tr>
+        <tr><td>12</td><td>Kapanış, veli raporu, ikinci dönem yol haritası</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Ücrete dahil</p>
+    <h2>Kampta kullandığımız iki araç öğrencide kalıyor</h2>
+    <p class="sub">Kamp bitince elinizde sadece anı değil, çalışan bir sistem kalıyor.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Hata ve Net Defteri</h3>
+        <p>Kampın omurgası. Öğrenci her akşam yanlışlarını konu ve sebep bazında işler; deneme netleri otomatik grafiğe döner. Dördüncü günde kendi kopyasını kurar, 12 gün boyunca doldurur ve kamp sonrası ikinci dönem boyunca kullanmaya devam eder.</p>
+      </div>
+      <div class="card">
+        <h3>Odak Laboratuvarı</h3>
+        <p>Dikkat ve odak çalışmaları için hazır set. Beşinci günde tanıtılır, kampın sonuna kadar her gün uygulanır. Öğrenci kendi dikkat süresini ölçer, akşam oturumunda sonucu paylaşır. Kamp boyunca erişim ücrete dahildir.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="fiyat">
+  <div class="wrap">
+    <p class="eyebrow">Kontenjan ve ücret</p>
+    <h2>Her grupta 15 kişi</h2>
+    <p class="sub">Grupları ayrı tutuyorum; LGS ve YKS aynı oturumda olmuyor. Ödeme kamp başlamadan peşin alınır.</p>
+    <div class="prices">
+      <div class="price">
+        <div class="grp">LGS Grubu · 7 ve 8. sınıf</div>
+        <div class="amt">2.500 TL</div>
+        <p class="was">Erken kayıt — ilk 5 kişi veya 31 Aralık. Sonrasında 3.000 TL.</p>
+        <ul>
+          <li>Oturumlar 11.30 ve 20.30</li>
+          <li>12 gün, 24 canlı oturum</li>
+          <li>Sınıfına göre çalışma programı</li>
+          <li>İki deneme ve birebir analizi</li>
+          <li>Hata ve Net Defteri + Odak Laboratuvarı</li>
+          <li>Kamp sonunda yazılı veli raporu</li>
+        </ul>
+        <a class="btn" href="#kayit">LGS grubuna kayıt</a>
+      </div>
+      <div class="price">
+        <div class="grp">YKS Grubu · 11 ve 12. sınıf</div>
+        <div class="amt">3.000 TL</div>
+        <p class="was">Erken kayıt — ilk 5 kişi veya 31 Aralık. Sonrasında 3.500 TL.</p>
+        <ul>
+          <li>Oturumlar 12.30 ve 21.30</li>
+          <li>12 gün, 24 canlı oturum</li>
+          <li>Sınıfına ve alanına göre program</li>
+          <li>İki deneme ve birebir analizi</li>
+          <li>Hata ve Net Defteri + Odak Laboratuvarı</li>
+          <li>Kamp sonunda yazılı veli raporu</li>
+        </ul>
+        <a class="btn" href="#kayit">YKS grubuna kayıt</a>
+      </div>
+    </div>
+    <p class="note">İki çocuk için %15 indirim. Kamp başlamadan önce iptalde ücretin %90'ı iade edilir.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Kampın kuralları</p>
+    <h2>Üç madde, kayıtta imzalanıyor</h2>
+    <p class="sub">Kampı işe yaratan şey program değil, bu üç maddeye uyulması.</p>
+    <ol class="rules">
+      <li><strong>Katılım</strong>Günde iki oturuma katılım zorunlu. Üst üste iki oturuma katılmayan öğrenci için veliyle görüşülür; devam etmeyen öğrenci kamptan çıkarılır.</li>
+      <li><strong>Rapor</strong>Her akşam Hata ve Net Defteri'nin o günü doldurulmuş olur. Doldurulmamış defterle oturuma gelinmez.</li>
+      <li><strong>İptal</strong>Kamp başladıktan sonra ücret iadesi yapılmaz. Başlamadan önce iptalde ücretin %90'ı iade edilir.</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Kim yürütüyor</p>
+    <h2>Senem Koç Bakan</h2>
+    <div class="me">
+      <img class="shot" src="senem.jpg" alt="Senem Koç Bakan">
+      <div class="body">
+        <p>31 yıl öğretmenlik, 10 yıl öğrenci koçluğu. Türk Dili ve Edebiyatı öğretmeniyim; öğrenci koçluğunu ICF sertifikalı eğitimle yaptım ve bugün öğrenci koçlarına eğitici eğitimi veriyorum.</p>
+        <p>Kampı ben yürütüyorum — asistan ya da stajyer koç yok. 15 kişilik kontenjanın sebebi bu.</p>
+        <ul>
+          <li>Türk Dili ve Edebiyatı öğretmeni</li>
+          <li>ICF sertifikalı öğrenci koçu</li>
+          <li>Maarif Modeli odaklı öğrenci koçluğu eğitimleri</li>
+          <li>LGS ve YKS öğrencileriyle birebir koçluk</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Sık sorulanlar</p>
+    <h2>Velilerin sorduğu</h2>
+    <details><summary>Tatilde çalışsa yorulmaz mı?</summary><p>Günde iki kez 30 dakika canlı oturum var; gerisi öğrencinin kendi planı ve o plan dinlenmeyi de içeriyor. Amaç tatili iptal etmek değil, 12 günün hiçbir şey değiştirmeden geçmesini önlemek.</p></details>
+    <details><summary>Netleri ne kadar artar?</summary><p>Dürüst cevap: net 12 günde sıçramaz. Değişen şey hata deseni oluyor — özellikle dikkat ve zaman kaynaklı yanlışların oranı. Kamp sonunda giriş ve çıkış denemesini karşılaştırıp bunu yazılı olarak gösteriyorum.</p></details>
+    <details><summary>Çocuğum isteksiz, zorla katılır mı?</summary><p>Katılmaz, ve zorlamıyorum. Kayıt öncesi öğrenciyle 10 dakika konuşuyorum; uygun değilse kaydı almıyorum ve bunu size açıkça söylüyorum. İsteksiz öğrenci 2-3 günde kopuyor, bu ikimize de zarar.</p></details>
+    <details><summary>Dershaneye de gidiyor, çakışır mı?</summary><p>Çakışmaz, tersine onu yönetir. Kamp ders anlatmıyor; dershanede ya da okulda öğrendiğinin nasıl çalışılacağını kuruyor. Oturum saatlerini de dershane programına göre birlikte ayarlıyoruz.</p></details>
+    <details><summary>Oturumu kaçırırsa ne oluyor?</summary><p>Oturum kaydı paylaşılmıyor çünkü oturumlar canlı ve karşılıklı. Kaçırılan oturum için aynı gün içinde kısa bir telafi görüşmesi yapıyorum; üst üste iki kaçırmada veliyle konuşuyorum.</p></details>
+    <details><summary>Hangi platformda yapılıyor?</summary><p>Oturumlar Zoom üzerinden, grup iletişimi WhatsApp grubundan. Hata ve Net Defteri öğrencinin kendi Google hesabında açılıyor, Odak Laboratuvarı telefondan açılan bir link.</p></details>
+  </div>
+</section>
+
+<section class="final" id="kayit">
+  <div class="wrap">
+    <h2>Kontenjan dolmadan yerinizi ayırtın</h2>
+    <p>Kayıt ödemeyle değil, öğrencinizle 10 dakikalık tanışma görüşmesiyle başlıyor. Yazın, grubunu ve uygunluğunu birlikte belirleyelim.</p>
+    <div class="cta-row">
+      <a class="btn" href="https://wa.me/905307891070?text=Merhaba,%20yar%C4%B1y%C4%B1l%20kamp%C4%B1%20i%C3%A7in%20bilgi%20almak%20istiyorum.">WhatsApp'tan yazın</a>
+      <a class="btn ghost" href="https://instagram.com/skbakademi">Instagram'dan DM: KAMP</a>
+    </div>
+    <p style="margin-top:28px; font-size:15px">Ödeme adımına geçtiğinizde: <a href="https://www.shopier.com/skbegitim/53715323" style="color:#fff">LGS kayıt</a> · <a href="https://www.shopier.com/skbegitim/53715420" style="color:#fff">YKS kayıt</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img class="footlogo" src="logo.png" alt="">
+    SKB Akademi · Senem Koç Bakan · <a href="https://senemkocbakanakademi.com">senemkocbakanakademi.com</a><br>
+    WhatsApp: <a href="https://wa.me/905307891070">0530 789 10 70</a> · Instagram: <a href="https://instagram.com/skbakademi">@skbakademi</a><br>
+    Öğrenmeyi Öğreten Koçluk Kampı bir koçluk ve danışmanlık programıdır; ders, kurs veya özel ders hizmeti içermez.
+  </div>
+</footer>
+
+</body>
+</html>
