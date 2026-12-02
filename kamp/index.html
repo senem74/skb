@@ -52,6 +52,15 @@
   }
 
   .grid{display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .tool{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:30px 32px; margin-bottom:20px}
+  .tool h3{font-size:25px; margin-bottom:10px}
+  .toollede{font-size:17px; color:var(--ink-soft); margin:0 0 20px}
+  .feat{list-style:none; margin:0 0 20px; padding:0}
+  .feat li{position:relative; padding:0 0 14px 26px; font-size:16px; color:var(--ink-soft); line-height:1.6}
+  .feat li:last-child{padding-bottom:0}
+  .feat li:before{content:""; position:absolute; left:0; top:10px; width:9px; height:9px; border-radius:50%; background:var(--accent)}
+  .feat strong{color:var(--ink); font-weight:600}
+  .toolnote{margin:0; padding-top:16px; border-top:1px solid var(--line); font-size:15px; color:var(--accent); font-weight:600}
   .card{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:24px}
   .card h3{font-size:19px; margin-bottom:8px}
   .card p{font-size:15.5px; color:var(--ink-soft); margin:0}
@@ -199,16 +208,30 @@
   <div class="wrap">
     <p class="eyebrow">Ücrete dahil</p>
     <h2>Kampta kullandığımız iki araç öğrencide kalıyor</h2>
-    <p class="sub">Kamp bitince elinizde sadece anı değil, çalışan bir sistem kalıyor.</p>
-    <div class="grid">
-      <div class="card">
-        <h3>Hata ve Net Defteri</h3>
-        <p>Kampın omurgası. Öğrenci her akşam yanlışlarını konu ve sebep bazında işler; deneme netleri otomatik grafiğe döner. Dördüncü günde kendi kopyasını kurar, 12 gün boyunca doldurur ve kamp sonrası ikinci dönem boyunca kullanmaya devam eder.</p>
-      </div>
-      <div class="card">
-        <h3>Odak Laboratuvarı</h3>
-        <p>Dikkat ve odak çalışmaları için hazır set. Beşinci günde tanıtılır, kampın sonuna kadar her gün uygulanır. Öğrenci kendi dikkat süresini ölçer, akşam oturumunda sonucu paylaşır. Kamp boyunca erişim ücrete dahildir.</p>
-      </div>
+    <p class="sub">Kamp bitince elinizde sadece anı değil, çalışan bir sistem kalıyor. İkisi de SKB Akademi'nin kendi geliştirdiği araçlar.</p>
+    <div class="tool">
+      <h3>Hata ve Net Defteri</h3>
+      <p class="toollede">Kampın omurgası. Çoğu öğrenci yanlışını görür ama <em>neden</em> yanlış yaptığını bilmez — bu yüzden aynı hatayı aylarca tekrarlar. Defter tam bu noktayı kapatıyor.</p>
+      <ul class="feat">
+        <li><strong>Her yanlış, sebebiyle kaydedilir.</strong> Bilgi eksiği mi, dikkat hatası mı, süre baskısı mı, soruyu yanlış okuma mı — öğrenci her soruyu bu dört kategoriden birine koyar. Birkaç gün içinde kendi deseni ortaya çıkar.</li>
+        <li><strong>Konu bazlı hata sayacı.</strong> Hangi konuda kaç kez hata yapıldığı kendiliğinden birikir. Tekrar programı tahminle değil, bu listeyle kurulur.</li>
+        <li><strong>Deneme netleri otomatik grafiğe döner.</strong> Sonuçlar girildikçe netlerin seyri ve hata türlerinin dağılımı grafikleşir; ilerleme his değil, veri olur.</li>
+        <li><strong>Veliye gösterilebilir.</strong> "Çocuğum ne yapıyor" sorusunun cevabı tek ekranda — hangi gün ne çalıştı, nerede takıldı, ne düzeldi.</li>
+        <li><strong>Öğrencide kalır.</strong> Kendi Google hesabında açılır, kamp bitince silinmez; ikinci dönem ve sınava kadar kullanılmaya devam eder.</li>
+      </ul>
+      <p class="toolnote">Kampta: dördüncü gün kurulur, 12 gün boyunca her akşam doldurulur. Akşam oturumlarının gündemi doğrudan bu defterden çıkar.</p>
+    </div>
+
+    <div class="tool">
+      <h3>Odak Laboratuvarı</h3>
+      <p class="toollede">Dikkat, çalışılan saatten daha belirleyici. Dört saat masada oturup iki saat dalan öğrenci, aslında iki saat çalışmıştır — ve bunu kendisi de bilmez.</p>
+      <ul class="feat">
+        <li><strong>Dikkat süresi ölçülür.</strong> Öğrenci kesintisiz ne kadar odaklanabildiğini görür; tahmini ile gerçeği arasındaki fark çoğu zaman şaşırtıcıdır.</li>
+        <li><strong>Günlük kısa seanslar.</strong> Telefondan açılan bir link; her gün uygulanan kısa odak çalışmaları.</li>
+        <li><strong>İlerleme takip edilir.</strong> Süre günden güne kaydedilir, akşam oturumunda birlikte değerlendirilir.</li>
+        <li><strong>Mola ritmi kurulur.</strong> Ne zaman ara verileceği hisse değil, ölçüme göre belirlenir.</li>
+      </ul>
+      <p class="toolnote">Kampta: beşinci gün tanıtılır, kampın sonuna kadar her gün kullanılır. Erişim ücrete dahildir.</p>
     </div>
   </div>
 </section>
