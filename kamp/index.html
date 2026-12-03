@@ -87,6 +87,10 @@
   .bf .row{display:grid; gap:0 18px; grid-template-columns:1fr 1fr}
   .bf button{width:100%; margin-top:6px; cursor:pointer; font-family:inherit}
   .formnote{font-size:14px; color:var(--ink-soft); margin:14px 0 0; text-align:center}
+  .ogr{background:var(--accent-soft); border:1px solid #f0d9ce; border-radius:9px; padding:20px 20px 6px; margin:4px 0 18px}
+  .ogrh{font-size:14px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--accent); margin:0 0 14px}
+  .chk{display:flex; align-items:flex-start; gap:10px; font-weight:400; font-size:15px; margin-bottom:20px}
+  .chk input{width:auto; margin:3px 0 0; flex:0 0 auto}
   @media(max-width:560px){ .bf .row{grid-template-columns:1fr} .bf{padding:22px 20px} }
   .card{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:24px}
   .card h3{font-size:19px; margin-bottom:8px}
@@ -171,7 +175,7 @@
       <a class="btn" href="#kazanim">Çocuğum ne kazanacak?</a>
       <a class="btn ghost" href="#basvuru">Başvuru formu</a>
     </div>
-    <p class="note">Kayıt öncesi öğrencinizle 10 dakika tanışıyorum. İsteksiz bir öğrenciyi kampa almıyorum.</p>
+    <p class="note">Başvuruda öğrencinin kendi cevapladığı iki soru var. İsteksiz bir öğrenciyi kampa almıyorum.</p>
   </div>
 </header>
 
@@ -305,7 +309,7 @@
     <div class="honest">
       <h3>Bir de kazandırmayacakları</h3>
       <p>Dürüst olmak satmaktan önemli, o yüzden açık yazıyorum: bu kamp 12 günde konu bitirmez, eksik kapatmaz ve netleri sıçratmaz. Net, biriken çalışmayla aylar içinde artar. Kampın yaptığı, o aylarca sürecek çalışmanın <em>doğru</em> çalışma olmasını sağlamak.</p>
-      <p>İsteksiz bir öğrenciyi de istekli hâle getirmez. Bu yüzden kayıttan önce öğrencinizle konuşuyorum ve uygun görmezsem kaydı almıyorum.</p>
+      <p>İsteksiz bir öğrenciyi de istekli hâle getirmez. Bu yüzden başvuruda öğrencinin kendi cevapladığı iki soru var; gerekirse sizi arayıp konuşuyorum ve uygun görmezsem kaydı almıyorum.</p>
     </div>
   </div>
 </section>
@@ -318,8 +322,8 @@
     <div class="prices">
       <div class="price">
         <div class="grp">LGS Grubu · 7 ve 8. sınıf</div>
-        <div class="amt">2.500 TL</div>
-        <p class="was">Erken kayıt — ilk 5 kişi veya 31 Aralık. Sonrasında 3.000 TL.</p>
+        <div class="amt">3.000 TL</div>
+        <p class="was">Erken kayıt — ilk 5 kişi veya 31 Aralık. Sonrasında 3.500 TL.</p>
         <ul>
           <li>Oturumlar 11.30 ve 20.30</li>
           <li>12 gün, 24 canlı oturum</li>
@@ -332,8 +336,8 @@
       </div>
       <div class="price">
         <div class="grp">YKS Grubu · 11 ve 12. sınıf</div>
-        <div class="amt">3.000 TL</div>
-        <p class="was">Erken kayıt — ilk 5 kişi veya 31 Aralık. Sonrasında 3.500 TL.</p>
+        <div class="amt">3.500 TL</div>
+        <p class="was">Erken kayıt — ilk 5 kişi veya 31 Aralık. Sonrasında 4.000 TL.</p>
         <ul>
           <li>Oturumlar 12.30 ve 21.30</li>
           <li>12 gün, 24 canlı oturum</li>
@@ -353,7 +357,7 @@
   <div class="wrap">
     <p class="eyebrow">Kampın kuralları</p>
     <h2>Üç madde, kayıtta imzalanıyor</h2>
-    <p class="sub">Kampı işe yaratan şey program değil, bu üç maddeye uyulması.</p>
+    <p class="sub">Kampı işe yaratan şey program değil, bu üç maddeye uyulması. Kayıtta öğrenci de onaylıyor.</p>
     <ol class="rules">
       <li><strong>Katılım</strong>Günde iki oturuma katılım zorunlu. Üst üste iki oturuma katılmayan öğrenci için veliyle görüşülür; devam etmeyen öğrenci kamptan çıkarılır.</li>
       <li><strong>Rapor</strong>Her akşam Hata ve Net Defteri'nin o günü doldurulmuş olur. Doldurulmamış defterle oturuma gelinmez.</li>
@@ -388,7 +392,7 @@
     <h2>Velilerin sorduğu</h2>
     <details><summary>Tatilde çalışsa yorulmaz mı?</summary><p>Günde iki kez 30 dakika canlı oturum var; gerisi öğrencinin kendi planı ve o plan dinlenmeyi de içeriyor. Amaç tatili iptal etmek değil, 12 günün hiçbir şey değiştirmeden geçmesini önlemek.</p></details>
     <details><summary>Netleri ne kadar artar?</summary><p>Dürüst cevap: net 12 günde sıçramaz. Değişen şey hata deseni oluyor — özellikle dikkat ve zaman kaynaklı yanlışların oranı. Kamp sonunda giriş ve çıkış denemesini karşılaştırıp bunu yazılı olarak gösteriyorum.</p></details>
-    <details><summary>Çocuğum isteksiz, zorla katılır mı?</summary><p>Katılmaz, ve zorlamıyorum. Kayıt öncesi öğrenciyle 10 dakika konuşuyorum; uygun değilse kaydı almıyorum ve bunu size açıkça söylüyorum. İsteksiz öğrenci 2-3 günde kopuyor, bu ikimize de zarar.</p></details>
+    <details><summary>Çocuğum isteksiz, zorla katılır mı?</summary><p>Katılmaz, ve zorlamıyorum. Başvuru formunda öğrencinin kendi cevaplaması gereken iki soru var; cevaplar bana çok şey söylüyor. Gerekirse öğrenciyle kısa bir görüşme yapıyorum, uygun değilse kaydı almıyorum ve bunu size açıkça söylüyorum. İsteksiz öğrenci 2-3 günde kopuyor, bu ikimize de zarar.</p></details>
     <details><summary>Dershaneye de gidiyor, çakışır mı?</summary><p>Çakışmaz, tersine onu yönetir. Kamp ders anlatmıyor; dershanede ya da okulda öğrendiğinin nasıl çalışılacağını kuruyor. Oturum saatlerini de dershane programına göre birlikte ayarlıyoruz.</p></details>
     <details><summary>Oturumu kaçırırsa ne oluyor?</summary><p>Oturum kaydı paylaşılmıyor çünkü oturumlar canlı ve karşılıklı. Kaçırılan oturum için aynı gün içinde kısa bir telafi görüşmesi yapıyorum; üst üste iki kaçırmada veliyle konuşuyorum.</p></details>
     <details><summary>Hangi platformda yapılıyor?</summary><p>Oturumlar Zoom üzerinden, grup iletişimi WhatsApp grubundan. Hata ve Net Defteri öğrencinin kendi Google hesabında açılıyor, Odak Laboratuvarı telefondan açılan bir link.</p></details>
@@ -399,7 +403,7 @@
   <div class="wrap">
     <p class="eyebrow">Başvuru</p>
     <h2>Yerinizi ayırtın</h2>
-    <p class="sub">Formu doldurun, WhatsApp'tan size dönüş yapayım. Ödeme bu aşamada yok — önce öğrencinizle 10 dakika tanışıyoruz.</p>
+    <p class="sub">Formu doldurun, WhatsApp'tan size dönüş yapayım. Son iki soruyu lütfen öğrencinin kendisi cevaplasın — kampa uygunluğu oradan anlıyorum.</p>
 
     <form id="bf" class="bf" onsubmit="return gonder(event)">
       <label>Öğrencinin adı soyadı <input name="ogrenci" required placeholder="Örn. Ayşe Yılmaz"></label>
@@ -420,6 +424,21 @@
       <label>Şu an aldığı başka destek var mı? <input name="destek" placeholder="Dershane, özel ders, yok..."></label>
       <label>Son denemesinin neti <input name="net" placeholder="Biliyorsanız yazın, bilmiyorsanız boş bırakın"></label>
       <label>Kamptan en büyük beklentiniz ne? <textarea name="beklenti" rows="3" placeholder="Tek cümle yeter"></textarea></label>
+
+      <div class="ogr">
+        <p class="ogrh">Bu iki soruyu öğrencinin kendisi cevaplasın</p>
+        <label>Çalışırken en çok nerede tıkanıyorsun? <textarea name="tikanma" rows="2" placeholder="Kendi cümlelerinle yaz"></textarea></label>
+        <label>Her gün iki kez 30 dakika görüşmek sana nasıl gelir? 
+          <select name="nasil">
+            <option value="">Seçiniz</option>
+            <option>Destek gibi gelir</option>
+            <option>Kararsızım</option>
+            <option>Yük gibi gelir</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="chk"><input type="checkbox" name="kural" required> Kampın 3 kuralını okudum, öğrencim de onayladı.</label>
       <button class="btn" type="submit">WhatsApp'tan gönder</button>
       <p class="formnote">Butona bastığınızda WhatsApp açılır ve yazdıklarınız hazır mesaj olarak gelir; göndermeden önce kontrol edebilirsiniz.</p>
     </form>
@@ -429,7 +448,7 @@
 <section class="final" id="kayit">
   <div class="wrap">
     <h2>Kontenjan dolmadan yerinizi ayırtın</h2>
-    <p>Kayıt ödemeyle değil, öğrencinizle 10 dakikalık tanışma görüşmesiyle başlıyor. Yazın, grubunu ve uygunluğunu birlikte belirleyelim.</p>
+    <p>Önce başvuru, sonra kayıt. Formu doldurun; grubunu ve uygunluğunu birlikte belirleyelim.</p>
     <div class="cta-row">
       <a class="btn" href="https://wa.me/905307891070?text=Merhaba,%20yar%C4%B1y%C4%B1l%20kamp%C4%B1%20i%C3%A7in%20bilgi%20almak%20istiyorum.">WhatsApp'tan yazın</a>
       <a class="btn ghost" href="https://instagram.com/skbakademi">Instagram'dan DM: KAMP</a>
@@ -466,6 +485,8 @@ function gonder(e){
   if (v('destek')) satir.push('Aldığı destek: ' + v('destek'));
   if (v('net')) satir.push('Son deneme neti: ' + v('net'));
   if (v('beklenti')) satir.push('Beklentim: ' + v('beklenti'));
+  if (v('tikanma')) satir.push('Öğrenci – nerede tıkanıyor: ' + v('tikanma'));
+  if (v('nasil')) satir.push('Öğrenci – görüşmeler: ' + v('nasil'));
   window.open('https://wa.me/905307891070?text=' + encodeURIComponent(satir.join('\n')), '_blank');
   return false;
 }
