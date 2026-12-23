@@ -198,6 +198,25 @@ table.tbl td.gap{color:#b4603a;font-weight:700}
 @media(max-width:900px){.int{margin-left:0}}
 
 
+/* --- dar ekran düzeltmeleri --- */
+@media(max-width:700px){
+  .rep-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .bar-row{grid-template-columns:112px 1fr 42px;gap:8px;font-size:12.6px}
+  .kv{grid-template-columns:1fr;gap:2px 0}
+  .kv>div:nth-child(odd){color:var(--muted);font-size:12.4px}
+  .rep-swot{grid-template-columns:1fr}
+  .rtabs{flex-wrap:wrap}
+  .act-p{margin-left:0}
+}
+@media(max-width:480px){
+  .rep-grid{grid-template-columns:1fr}
+  .bar-row{grid-template-columns:96px 1fr 38px;font-size:12.2px}
+}
+.panel table{width:100%;max-width:100%;display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.panel img,.panel svg{max-width:100%;height:auto}
+.panel .rep-grid *,.panel .bar-row *,.panel .kv *,.panel .act *{min-width:0;overflow-wrap:anywhere}
+
+
 @media print{
   @page{size:A4;margin:13mm}
   body{background:#fff;font-size:11.2px}
